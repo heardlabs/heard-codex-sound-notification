@@ -107,6 +107,7 @@ check_toml() {
   if [ -n "$py" ] && ! toml_py "$toml" 'True'; then
     echo "install.sh: $toml is not valid TOML. Fix it first; nothing was changed." >&2; exit 65
   fi
+  [ -n "$py" ] || echo "Note: Python 3.11+ not found, so $toml was not checked as TOML before editing."
 }
 
 toml_has_ours() { [ -s "$toml" ] && grep -Eq "$ours_toml" "$toml"; }
@@ -248,6 +249,9 @@ if [ "$hook_only" = 0 ]; then
 fi
 commit "$ht" "$hooks"
 echo "Added a PermissionRequest hook (Codex needs your approval) to $hooks."
+if [ -s "$toml" ] && { { [ -n "$py" ] && toml_py "$toml" '"hooks" in d'; } || grep -Eq '^[[:space:]]*\[+[[:space:]]*hooks([.[:space:]]|\])' "$toml"; }; then
+  echo "Note: $toml also has inline [hooks]; Codex merges both and warns at startup. You can move them into $hooks."
+fi
 if [ -n "$tt" ]; then
   commit "$tt" "$toml"
   echo "Added notify (Codex finished a turn) to the top of $toml."

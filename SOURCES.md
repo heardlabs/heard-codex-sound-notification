@@ -22,6 +22,7 @@ Every statement this repo makes about how Codex behaves comes from OpenAI's own 
 ## https://learn.chatgpt.com/docs/hooks
 
 - "Non-managed hooks must be reviewed and trusted before they run." Trust is recorded against the hook's hash, "so new or changed hooks are marked for review and skipped until trusted". `/hooks` in the CLI reviews and trusts them.
+- If one layer has both `hooks.json` and inline `[hooks]`, Codex merges them and warns at startup ("Prefer one representation per layer").
 - `~/.codex/hooks.json` is a hook location. Shape: event, matcher group, handlers (`{"type": "command", "command": ...}`). `timeout` is in seconds (600 by default for most hooks). `matcher` is optional in the examples (UserPromptSubmit and Stop groups have none).
 - "Every command hook receives one JSON object on stdin", with `session_id`, `transcript_path`, `cwd`, `hook_event_name`, `model`.
 - `PermissionRequest` "runs when Codex is about to ask for approval, such as a shell escalation or managed-network approval"; it "doesn't run for commands that don't need approval". Extra fields: `turn_id`, `tool_name`, `tool_input`. "Plain text on stdout is ignored." "If no matching hook decides, Codex uses the normal approval flow."

@@ -133,7 +133,7 @@ Set `notify` in `~/.codex/config.toml` to a program that plays a sound. Codex ru
 Yes, two ways. This repo adds a `PermissionRequest` hook, which Codex runs when it is about to ask for approval, such as a shell escalation or a managed-network approval. It does not run for commands that need no approval ([Codex docs, Hooks](https://learn.chatgpt.com/docs/hooks)). The hook prints nothing, and Codex ignores plain text from this hook anyway; with no decision from any hook, Codex uses its normal approval flow. The other way is the built-in `[tui] notifications` with `approval-requested` (see [Built-in alternative](#built-in-alternative-no-install-at-all)).
 
 **How do I set up hooks in Codex CLI to trigger a notification?**
-Put them in `~/.codex/hooks.json` (or as inline `[hooks]` tables in `config.toml`). A hook has three levels: the event (`PermissionRequest`, `Stop` and others), a matcher group, and one or more handlers such as `{"type": "command", "command": "..."}`. Every command hook gets one JSON object on stdin. Then open `/hooks` in Codex and trust the hook: Codex records trust against the hook's hash, so new or changed hooks are skipped until you trust them. Hooks are on by default; `[features] hooks = false` turns them off ([Codex docs, Hooks](https://learn.chatgpt.com/docs/hooks)).
+Put them in `~/.codex/hooks.json` (or as inline `[hooks]` tables in `config.toml`; if one layer has both, Codex merges them and warns at startup, so prefer one). A hook has three levels: the event (`PermissionRequest`, `Stop` and others), a matcher group, and one or more handlers such as `{"type": "command", "command": "..."}`. Every command hook gets one JSON object on stdin. Then open `/hooks` in Codex and trust the hook: Codex records trust against the hook's hash, so new or changed hooks are skipped until you trust them. Hooks are on by default; `[features] hooks = false` turns them off ([Codex docs, Hooks](https://learn.chatgpt.com/docs/hooks)).
 
 **How do I get a spoken notification when OpenAI Codex finishes a task?**
 Install with `--speak`. On macOS the script says "Codex finished in my-app." with the built-in `say` voice; on Linux it uses `spd-say` (or `espeak-ng`). It says that fixed line, not a summary of what Codex did. For a spoken summary, see [the last section](#want-it-spoken-in-plain-english).
@@ -155,14 +155,14 @@ Yes: [claude-code-sound-notification](https://github.com/heardlabs/claude-code-s
 
 ## Want it spoken in plain English?
 
-A sound tells you that something happened, not what. [Heard](https://heard.dev/?utm_source=github&utm_medium=organic&utm_campaign=codex-sound-notification) (heard.dev), the voice layer for coding agents, speaks a short summary of what Codex did when it finishes. The macOS app is on heard.dev.
+A sound tells you that something happened, not what. [Heard](https://heard.dev/?utm_source=github&utm_medium=organic&utm_campaign=codex-sound-notification) (heard.dev), the voice layer for coding agents, speaks a short summary of what Codex did when it finishes. The Mac app (macOS 14 or later) is on heard.dev.
 
 Its open-source engine, [heardlabs/heard](https://github.com/heardlabs/heard) (Apache-2.0), runs locally on macOS. Build it from source, then run `heard install codex` to add it to your Codex hooks. The engine speaks when Codex finishes; it does not speak Codex approval requests, so keep this repo's approval sound alongside it.
 
 ## Tests
 
 - `bash tests/notify.test.sh`: checks on `notify.sh` with fake players, notifiers and voices (macOS, Linux and WSL paths, the `notify` JSON argument and the `PermissionRequest` hook on stdin, options, the `speak` and `mute` files, running without `jq`, and that it returns at once).
-- `bash tests/install.test.sh`: checks on the installer, run with and without Python's `tomllib` (merging into existing files, backups, no duplicates on a second run, refusing to replace your own `notify`, `--hook-only`, uninstall that gives back your files, refusing invalid JSON or TOML, symlinked files, missing `jq`).
+- `bash tests/install.test.sh`: checks on the installer, run with and without Python's `tomllib` (merging into existing files, backups, no duplicates on a second run, refusing to replace your own `notify`, `--hook-only`, uninstall that gives back your files, refusing invalid JSON, or invalid TOML when Python 3.11+ is available, symlinked files, missing `jq`).
 
 Both run in [GitHub Actions](.github/workflows/test.yml) on Ubuntu, along with `shellcheck`.
 
