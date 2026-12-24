@@ -155,9 +155,9 @@ Yes: [claude-code-sound-notification](https://github.com/heardlabs/claude-code-s
 
 ## Want it spoken in plain English?
 
-A sound tells you that something happened, not what. [Heard](https://heard.dev/?utm_source=github&utm_medium=organic&utm_campaign=codex-sound-notification) (heard.dev), the voice layer for coding agents, speaks a short summary of what Codex did when it finishes. The Mac app (macOS 14 or later) is on heard.dev.
+A sound tells you that something happened, not what. [Parrot by Heard](https://heard.dev/?utm_source=github&utm_medium=organic&utm_campaign=codex-sound-notification) (heard.dev) is a Mac app (macOS 14 or later) that speaks a short summary of what Codex did when it finishes, and says out loud when Codex needs your approval.
 
-Its open-source engine, [heardlabs/heard](https://github.com/heardlabs/heard) (Apache-2.0), runs locally on macOS. Build it from source, then run `heard install codex` to add it to your Codex hooks. The engine speaks when Codex finishes; it does not speak Codex approval requests, so keep this repo's approval sound alongside it.
+Heard's separate open-source engine, [heardlabs/heard](https://github.com/heardlabs/heard) (Apache-2.0), runs locally on macOS. Build it from source, then run `heard install codex` to add it to your Codex hooks. The engine speaks when Codex finishes; it does not speak Codex approval requests (only the Mac app does), so keep this repo's approval sound alongside it.
 
 ## Tests
 
