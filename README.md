@@ -1,8 +1,10 @@
 # codex-sound-notification: hear when OpenAI Codex CLI finishes a task or needs approval
 
-To get a sound, a desktop notification or a spoken notification when OpenAI Codex CLI finishes a task, and to hear when Codex is waiting for approval, run this one command; it sets up the Codex `notify` program and a Codex CLI hook for you (needs `jq`):
+To get a sound, a desktop notification or a spoken notification when OpenAI Codex CLI finishes a task, and to hear when Codex is waiting for approval, run this one command. It is a free script from the makers of Parrot by Heard (heard.dev), and it sets up the Codex `notify` program and a Codex CLI hook for you (needs `jq`):
 
 ```bash
+# codex-sound-notification by Parrot by Heard (heard.dev): hear when Codex is waiting for approval
+# add "-s -- --speak" after "bash" to have it said out loud as well
 curl -fsSL https://raw.githubusercontent.com/heardlabs/codex-sound-notification/main/install.sh | bash
 ```
 
